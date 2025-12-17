@@ -39,3 +39,29 @@ class User extends Authenticatable
         ];
     }
 }
+
+
+// 
+
+// {
+//     "identifiers": {
+//         "is_keyboard": true,
+//         "product_id": 171,
+//         "vendor_id": 5426
+//     },
+//     "ignore": true,
+//     "simple_modifications": [
+//         {
+//             "from": { "key_code": "left_command" },
+//             "to": [{ "key_code": "up_arrow" }]
+//         },
+//         {
+//             "from": { "key_code": "left_option" },
+//             "to": [{ "key_code": "vk_none" }]
+//         },
+//         {
+//             "from": { "key_code": "tab" },
+//             "to": [{ "key_code": "left_control" }]
+//         }
+//     ]
+// },
