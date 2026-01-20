@@ -13,12 +13,14 @@ use Illuminate\Validation\ValidationException;
 use Illuminate\Validation\Rules\Password;
 use App\Http\Controllers\RegisterRequestController;
 use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\LoginController;
+use App\Http\Controllers\LoginRequestController;
 
 // Route::get('/user', function (Request $request) {
 //     return $request->user();
 // })->middleware('auth:sanctum');
 
-Route::name('register')->group(function () {
+Route::name('login')->group(function () {
     Route::post('/login', LoginController::class);
     
     Route::post('/login-request', LoginRequestController::class)

@@ -6,22 +6,22 @@ it('returns unprocessable if required field is missing', function ($payload, $mi
         ->assertJsonValidationErrors([$missingField]);
 })->with([
     'missing email' => [
-        ['token' => '123456', 'password' => 'password', 'confirm_password' => 'password'], 'email'
+        ['token' => '123456', 'password' => 'password', 'confirm_password' => 'password', 'device_name' => 'device_name'], 'email'
     ],
     'missing token' => [
-        ['email' => 'jane@example.com', 'password' => 'password', 'confirm_password' => 'password'], 'token'
+        ['email' => 'jane@example.com', 'password' => 'password', 'confirm_password' => 'password', 'device_name' => 'device_name'], 'token'
     ],
     'missing password' => [
-        ['email' => 'jane@example.com', 'token' => '123456', 'confirm_password' => 'password'], 'password'
+        ['email' => 'jane@example.com', 'token' => '123456', 'confirm_password' => 'password', 'device_name' => 'device_name'], 'password'
     ],
     'missing confirm_password' => [
-        ['email' => 'jane@example.com', 'token' => '123456', 'password' => 'password'], 'confirm_password'
+        ['email' => 'jane@example.com', 'token' => '123456', 'password' => 'password', 'device_name' => 'device_name'], 'confirm_password'
     ],
     'missing all' => [
         [], 'email'
     ],
     'mismatched passwords' => [
-        ['email' => 'jane@example.com', 'token' => '123456', 'password' => 'password', 'confirm_password' => 'password2'], 'confirm_password'
+        ['email' => 'jane@example.com', 'token' => '123456', 'password' => 'password', 'confirm_password' => 'password2', 'device_name' => 'device_name'], 'confirm_password'
     ],
 ]);
 
