@@ -1,59 +1,72 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel Keystone
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+This project is a boilerplate for creating an API-only Laravel application, designed to help you quickly set up registration and login endpoints with secure Two-Factor Authentication (2FA) and token-based authentication out of the box.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **API-Only Laravel Setup**: No web routes or frontend scaffolding; focused entirely on secure API endpoints.
+- **User Registration**: Robust registration endpoints with validation and email flows.
+- **User Login**: Secure login with password authentication, returning personal access tokens for authenticated sessions.
+- **2FA (Two-Factor Authentication)**: Optional (but recommended) two-factor authentication using email or app-based OTPs for an added layer of security.
+- **Token-Based Authentication**: Uses Laravel Sanctum/Passport for issuing and managing access tokens.
+- **Modular Controllers**: Separation of concerns with dedicated controllers for registration and login requests.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Getting Started
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+1. **Clone the repository**
+    ```bash
+    git clone https://github.com/your-username/laravel-keystone.git
+    cd laravel-keystone
+    ```
 
-## Learning Laravel
+2. **Install dependencies**
+    ```bash
+    composer install
+    ```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+3. **Copy and configure your environment**
+    ```bash
+    cp .env.example .env
+    php artisan key:generate
+    ```
+    Update database and mail settings in `.env` as needed.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+4. **Run migrations**
+    ```bash
+    php artisan migrate
+    ```
 
-## Laravel Sponsors
+5. **Set up mail (for 2FA via email)**
+   Configure your mail driver/settings in `.env` for proper delivery of OTP codes.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+6. **Serve the application**
+    ```bash
+    php artisan serve
+    ```
 
-### Premium Partners
+## API Endpoints
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+The main authentication endpoints are:
+- `POST /api/register` — Register a new user.
+- `POST /api/login` — Log in with credentials and receive a token.
+- `POST /api/register-request` — Initiate registration flow (e.g., send 2FA/OTP).
+- `POST /api/login-request` — Initiate login flow with 2FA.
 
-## Contributing
+Endpoints are defined in `routes/api.php` and are ready for extension.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 2FA and Tokens
 
-## Code of Conduct
+- Upon login or registration, users can be required to validate with an OTP.
+- After successful authentication, a unique token is generated and returned, to be used in the `Authorization: Bearer <token>` header for all subsequent requests.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Customization
 
-## Security Vulnerabilities
+- Change the default locale, fallback locale, or timezone as needed in `config/app.php`.
+- Implement additional endpoints as required by your application.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+This project is the ideal starting point for modern, secure, authentication-centric Laravel API backends. Fork and adapt as your requirements evolve!
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+
