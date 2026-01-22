@@ -27,14 +27,15 @@ it('returns unprocessable if required field is missing', function ($payload, $mi
     'missing device_name' => [
         ['email' => 'jane@example.com', 'password' => 'password'], 'device_name'
     ],
+    'missing token' => [
+        ['email' => 'jane@example.com', 'password' => 'password', 'device_name' => 'device_name'], 'token'
+    ],
     'missing all' => [
         [], 'email'
     ],
 ]);
 
-it('returns unprocessable if required token is missing when 2FA is enabled', function () {
-    Config::set('auth.2fa.enabled', true);
-    
+it('returns unprocessable if required token is missing when 2FA is enabled', function () {  
     User::create([
         'first_name' => 'Jane',
         'last_name' => 'Doe',
